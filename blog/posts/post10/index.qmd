@@ -35,4 +35,4 @@ The main takeaway from the previous analysis is that complexity doesn't always p
 
 Now, it is important to note that predicting who will default is not the same as knowing that reaching out prevents it. Answering that would need a controlled test, such as a pilot where some flagged customers are contacted and others aren't. Finally, leaving out demographics doesn't guarantee fair outcomes, because other variables can act as stand-ins for them. An extension of this analysis could include a group-by-group check.
 
-XXXX Full code, data, and README are available on GitHub: [Stock market prediction](https://github.com/emiliomb-png/Stock-Market-Prediction)
+Full code, data, and README are available on GitHub: [Credit card prediction](https://github.com/emiliomb-png/Credit-card-default)
