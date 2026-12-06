@@ -1,0 +1,38 @@
+---
+title: "Predicting credit card defaults"
+date: 2026-12-06
+categories:
+  - ML
+---
+
+![Image source: 279photo/stock.adobe.com](cover.webp){width="900px"}
+
+Banks want to know which customers are likely to miss credit card payments next month, so they can reach out early. Machine learning promises better predictions than simple rules. I tested that promise on a dataset of 12,000 credit card accounts, about one in four of which defaulted the following month. For each account, I had the credit limit, six months of payment status, bills and payments. I deliberately left out sex, age, marital status and education when making predictions, since these are more sensitive characteristics and shouldn't drive credit decisions.
+
+To keep the test honest, I split the accounts into three groups. 60% were used to build the models and 20% to fine-tune them. The last 20% were locked away as a final exam, used only at the end. All tuning happened inside the building group, so the exam stayed untouched. For the analysis, I used a benchmark and two models. The benchmark was a simple rule: flag any account that was at least one month late last month.
+
+The first model was a logistic regression, which is a classic statistical method that weighs each piece of information and gives every account a probability of default. The second model used gradient boosting. This is a more powerful method that builds many small decision trees (which can be thought of as a flowchart of yes/no questions that ends in a prediction), one after another, each correcting the mistakes of the previous ones. It is more suited to capture complicated patterns in the data.
+
+So how did the models perform? First, let's look at how well did each one rank risky accounts above safe ones. On a scale where 0.5 is a coin flip and 1 is perfect, the simple rule scored 0.862, logistic regression 0.879 and boosting 0.877 (see table below). The models rank slightly better overall. But that small edge barely shows up in practice. When each method flagged the same number of accounts (1,432 of the 2,401 test accounts), they caught almost identical numbers of defaulters: 564 for the rule, 561 for logistic regression and 562 for boosting, out of 587. That is about 96% of all defaulters. Roughly four in ten flagged accounts did default.
+
+![](results_table.png)
+
+Now, how many defaulters did each method find as more accounts were reviewed, starting from the riskiest? At small and large review volumes, the lines are identical (see Figure 1). Between roughly 20% and 45% of accounts reviewed, the models catch a few percentage points more defaulters than the simple rule. That is a modest edge, and with a dataset this size, part of it could be luck. Logistic regression and boosting are indistinguishable.
+
+![](fig_blog_gains.png){#fig-scatterplot width="500px" fig-align="center"}
+
+So what did the models learn? Both models rely overwhelmingly on one thing: whether the customer was late last month (see Figure 2). Credit limit, spending and older payment history matter far less.
+
+![](fig_blog_importance.png){#fig-scatterplot width="500px" fig-align="center"}
+
+Both models also draw almost the same picture of how that risk grows. The average predicted default probability climbs from roughly 5% to 10% for customers who paid on time to roughly 45% to 50% for those four months late (see Figure 3). The only difference is that boosting is flat at the low end and levels off at the top, while logistic regression follows a straighter line.
+
+![](fig_blog_partial_dependance.png){#fig-scatterplot width="500px" fig-align="center"}
+
+**The takeaway**
+
+The main takeaway from the previous analysis is that complexity doesn't always pay. Boosting added nothing over logistic regression, which added little over a one-line rule. Also, the analysis shows that one signal dominates. Last month's payment status carries most of the predictive power. This highlights the importance of testing against a simple baseline. Without one, it would have been easy to be impressed by the machine learning. In this case, using the baseline seems to be the best recommendation.
+
+Now, it is important to note that predicting who will default is not the same as knowing that reaching out prevents it. Answering that would need a controlled test, such as a pilot where some flagged customers are contacted and others aren't. Finally, leaving out demographics doesn't guarantee fair outcomes, because other variables can act as stand-ins for them. An extension of this analysis could include a group-by-group check.
+
+XXXX Full code, data, and README are available on GitHub: [Stock market prediction](https://github.com/emiliomb-png/Stock-Market-Prediction)
