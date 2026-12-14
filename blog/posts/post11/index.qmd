@@ -31,4 +31,4 @@ Standard theory would predict the opposite: higher rates should cool demand, low
 
 The lesson is twofold. The Bayesian model worked well, the sampler converged and the uncertainty is clearly visible. But identifying a shock rests on assumptions, and when they are too simple, the results can contradict theory. A natural next step would be to add forward-looking variables, such as inflation expectations, so that the model sees what the Fed sees.
 
-XXXX Full code, data, and README are available on GitHub: [Credit card prediction](https://github.com/emiliomb-png/Credit-card-default)
+Full code, data, and README are available on GitHub: [Interest rate shock](https://github.com/emiliomb-png/Interest-Rate-Shock)
